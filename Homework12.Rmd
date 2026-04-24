@@ -1,0 +1,61 @@
+---
+title: "Homework12"
+author: "Alex Jones"
+date: "4/24/2026"
+output: 
+  html_document:
+    code_folding: hide
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE)
+library(dplyr)
+library(knitr)
+library(Lock5Data)
+library(tidyr)
+library(readr)
+library(ggplot2)
+library(babynames)
+library(tidyverse)
+library(glue)
+library(lubridate)
+library(nycflights13)
+library(maps)
+library(readxl)
+library(writexl)
+```
+
+## Data import^[Question 1 complete]
+```{r}
+excel_sheets("penguins.xlsx")
+
+penguins_torgersen <- read_excel("penguins.xlsx",
+  sheet = "Torgersen Island", na = "NA")
+penguins_biscoe <- read_excel("penguins.xlsx",
+  sheet = "Biscoe Island", na = "NA")
+penguins_dream <- read_excel("penguins.xlsx",
+  sheet = "Dream Island", na = "NA")
+
+```
+
+## Row binding^[Question 2 complete]
+```{r}
+penguins <- bind_rows(penguins_torgersen, penguins_biscoe, penguins_dream)
+```
+
+## Bill depth vs bill length^[Question 3 complete]
+```{r}
+ggplot(penguins,
+       aes(x = bill_length_mm,
+           y = bill_depth_mm, 
+           color = species)) +
+  geom_point(na.rm = TRUE) +
+  facet_wrap(~ island)
+```
+
+## Avg body masses of penguin species^[Question 4 complete]
+```{r}
+penguins %>%
+  group_by(species) %>%
+  summarise(avg_body_mass = mean(body_mass_g, na.rm = TRUE))
+```
