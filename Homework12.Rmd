@@ -23,6 +23,9 @@ library(nycflights13)
 library(maps)
 library(readxl)
 library(writexl)
+library(DBI)
+library(dbplyr)
+library(duckdb)
 ```
 
 ## Data import^[Question 1 complete]
@@ -58,4 +61,27 @@ ggplot(penguins,
 penguins %>%
   group_by(species) %>%
   summarise(avg_body_mass = mean(body_mass_g, na.rm = TRUE))
+```
+
+## DB creation^[Question 5 complete]
+```{r}
+con <- DBI::dbConnect(duckdb::duckdb(), dbdir = "duckdb")
+```
+
+## Table written to DB^[Question 6 complete]
+```{r}
+dbWriteTable(con, "Penguins", penguins)
+```
+
+## DB creation^[Question 7 complete]
+```{r}
+penguins_db <- tbl(con, "Penguins")
+```
+
+## DB creation^[Question 8 complete]
+```{r}
+penguins_db %>%
+  group_by(species) %>%
+  summarise(avg_body_mass = mean(body_mass_g, na.rm = TRUE)) %>%
+  show_query()
 ```

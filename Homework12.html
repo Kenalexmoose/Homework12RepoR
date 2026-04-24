@@ -486,6 +486,29 @@ penguins_dream &lt;- read_excel(&quot;penguins.xlsx&quot;,
 ## 2 Chinstrap         3733.
 ## 3 Gentoo            5076.</code></pre>
 </div>
+<div id="db-creation" class="section level2">
+<h2>DB creation<a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></h2>
+<pre class="r"><code>con &lt;- DBI::dbConnect(duckdb::duckdb(), dbdir = &quot;duckdb&quot;)</code></pre>
+</div>
+<div id="table-written-to-db" class="section level2">
+<h2>Table written to DB<a href="#fn6" class="footnote-ref" id="fnref6"><sup>6</sup></a></h2>
+<pre class="r"><code>dbWriteTable(con, &quot;Penguins&quot;, penguins)</code></pre>
+</div>
+<div id="db-creation-1" class="section level2">
+<h2>DB creation<a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a></h2>
+<pre class="r"><code>penguins_db &lt;- tbl(con, &quot;Penguins&quot;)</code></pre>
+</div>
+<div id="db-creation-2" class="section level2">
+<h2>DB creation<a href="#fn8" class="footnote-ref" id="fnref8"><sup>8</sup></a></h2>
+<pre class="r"><code>penguins_db %&gt;%
+  group_by(species) %&gt;%
+  summarise(avg_body_mass = mean(body_mass_g, na.rm = TRUE)) %&gt;%
+  show_query()</code></pre>
+<pre><code>## &lt;SQL&gt;
+## SELECT species, AVG(body_mass_g) AS avg_body_mass
+## FROM Penguins
+## GROUP BY species</code></pre>
+</div>
 <div class="footnotes footnotes-end-of-document">
 <hr />
 <ol>
@@ -493,6 +516,10 @@ penguins_dream &lt;- read_excel(&quot;penguins.xlsx&quot;,
 <li id="fn2"><p>Question 2 complete<a href="#fnref2" class="footnote-back">↩︎</a></p></li>
 <li id="fn3"><p>Question 3 complete<a href="#fnref3" class="footnote-back">↩︎</a></p></li>
 <li id="fn4"><p>Question 4 complete<a href="#fnref4" class="footnote-back">↩︎</a></p></li>
+<li id="fn5"><p>Question 5 complete<a href="#fnref5" class="footnote-back">↩︎</a></p></li>
+<li id="fn6"><p>Question 6 complete<a href="#fnref6" class="footnote-back">↩︎</a></p></li>
+<li id="fn7"><p>Question 7 complete<a href="#fnref7" class="footnote-back">↩︎</a></p></li>
+<li id="fn8"><p>Question 8 complete<a href="#fnref8" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
 
